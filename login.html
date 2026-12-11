@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — ArthSense AI Financial Command Center</title>
+  <meta name="description" content="Sign in to ArthSense AI — Don't Just Track Money. Predict Its Future." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233B82F6'/%3E%3Cstop offset='100%25' stop-color='%2314B8A6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M7 21l6-6 4 4 8-8M21 11h4v4' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css?v=10" />
+</head>
+<body class="bg-[#050A18] text-slate-100 antialiased selection:bg-blue-500/30">
+
+  <!-- Standalone Professional Login Gateway -->
+  <div id="authGate" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-[#050A18]"></div>
+  <div id="appShell" class="hidden"></div>
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 max-w-sm w-full pointer-events-none"></div>
+
+  <script src="js/data.js?v=10" defer></script>
+  <script src="js/api.js?v=10" defer></script>
+  <script>
+    var state = {};
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+    function applyTheme(theme) {
+      const htmlEl = document.documentElement;
+      if (theme === 'light') { htmlEl.classList.remove('dark'); htmlEl.classList.add('light'); }
+      else { htmlEl.classList.remove('light'); htmlEl.classList.add('dark'); }
+    }
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const styles = {
+        success: 'border-teal-500/40 bg-[#0F2426] text-teal-200',
+        error: 'border-red-500/40 bg-[#261116] text-red-200',
+        warning: 'border-amber-500/40 bg-[#261E0F] text-amber-200',
+        info: 'border-blue-500/40 bg-[#101E36] text-blue-200'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium fade-in ${styles[type] || styles.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+  </script>
+  <script src="js/auth.js?v=10" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+      state = loadState();
+      applyTheme(state.theme || 'dark');
+      if (window.ArthAPI) {
+        await window.ArthAPI.checkBackend();
+      }
+      const params = new URLSearchParams(window.location.search);
+      const mode = ['login', 'register', 'forgot'].includes(params.get('mode')) ? params.get('mode') : 'login';
+      showAuthView(mode);
+    });
+  </script>
+</body>
+</html>

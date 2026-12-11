@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArthSense AI — Don't Just Track Money. Predict Its Future.</title>
+  <meta name="description" content="ArthSense AI is an AI Personal Financial Intelligence Operating System for Indian users to predict cashflow, simulate decisions, detect financial crises early, and optimize wealth." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233B82F6'/%3E%3Cstop offset='100%25' stop-color='%2314B8A6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M7 21l6-6 4 4 8-8M21 11h4v4' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            navy: {
+              950: '#060B19',
+              900: '#0B1224',
+              800: '#111C2E',
+              700: '#162338',
+              600: '#1E2F4A'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css?v=10" />
+</head>
+<body class="bg-[#060B19] text-slate-100 antialiased selection:bg-blue-500/30">
+
+  <!-- Upgraded Authentication Gateway (55/45 Split-Screen) -->
+  <div id="authGate" class="min-h-screen hidden items-center justify-center p-4 sm:p-6 bg-[#050A18]"></div>
+
+  <!-- Main Protected Command Center Shell -->
+  <div id="appShell" class="hidden">
+    <div id="mobileBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+    <div class="min-h-screen flex">
+      <!-- Collapsible 4-Group Left Sidebar -->
+      <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-[#070D1D]/95 backdrop-blur-xl border-r border-slate-800/80 flex flex-col transition-all duration-200 -translate-x-full lg:translate-x-0 shrink-0 no-print">
+        <div class="px-4 py-4 border-b border-slate-800/80 flex items-center justify-between gap-2">
+          <a href="#overview" class="flex items-center gap-3 group min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 via-cyan-500 to-teal-400 flex items-center justify-center shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform shrink-0">
+              <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 17l6-6 4 4 8-8" />
+                <path d="M17 7h4v4" />
+                <circle cx="12" cy="12" r="9" stroke-opacity="0.25" />
+              </svg>
+            </div>
+            <div class="sidebar-label min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-base tracking-tight text-white">ArthSense</span>
+                <span class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">AI</span>
+              </div>
+              <p class="text-[10px] text-slate-400 truncate">Don't Just Track Money. Predict Its Future.</p>
+            </div>
+          </a>
+          <button id="collapseSidebarBtn" aria-label="Collapse sidebar" class="hidden lg:inline-flex p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 shrink-0" title="Collapse / Expand Sidebar">
+            <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+          </button>
+          <button id="closeSidebarBtn" aria-label="Close navigation menu" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 shrink-0">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <nav id="sidebarNav" class="flex-1 overflow-y-auto px-3 py-3 space-y-1 text-[13px] font-medium text-slate-400" aria-label="Main navigation">
+          <!-- INTELLIGENCE -->
+          <div class="sidebar-label pt-1 pb-1 px-3 text-[10px] font-bold uppercase tracking-widest text-slate-500">Intelligence</div>
+          <button data-page="overview" title="Overview" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Overview</span>
+          </button>
+          <button data-page="digital-twin" title="Financial Digital Twin" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="cpu" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Financial Digital Twin</span>
+          </button>
+          <button data-page="spending" title="Spending Intelligence" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="pie-chart" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Spending Intelligence</span>
+          </button>
+          <button data-page="behaviour-dna" title="Financial Behaviour DNA" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="fingerprint" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Financial Behaviour DNA</span>
+          </button>
+          <button data-page="flight-plan" title="Financial Flight Plan" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="plane-takeoff" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label flex-1 truncate">Financial Flight Plan</span>
+            <span class="sidebar-label text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-400 border border-cyan-500/25">Pro</span>
+          </button>
+
+          <!-- DECISION INTELLIGENCE -->
+          <div class="sidebar-label pt-2.5 pb-1 px-3 text-[10px] font-bold uppercase tracking-widest text-slate-500">Decision Intelligence</div>
+          <button data-page="decision-replay" title="Decision Replay" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="fast-forward" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Decision Replay</span>
+          </button>
+          <button data-page="purchase-advisor" title="Smart Buy Advisor" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Smart Buy Advisor</span>
+          </button>
+          <button data-page="simulator" title="What-If Simulator" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="sliders" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">What-If Simulator</span>
+          </button>
+
+          <!-- FINANCIAL PROTECTION -->
+          <div class="sidebar-label pt-2.5 pb-1 px-3 text-[10px] font-bold uppercase tracking-widest text-slate-500">Financial Protection</div>
+          <button data-page="crisis-radar" title="Crisis Radar" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="radar" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label flex-1 truncate">Crisis Radar</span>
+            <span id="navRiskBadge" class="sidebar-label text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 font-semibold">3</span>
+          </button>
+          <button data-page="runway" title="Emergency Runway" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="shield-alert" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Emergency Runway</span>
+          </button>
+          <button data-page="anomaly-watch" title="Fraud & Anomaly Watch" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Fraud & Anomaly Watch</span>
+          </button>
+
+          <!-- FINANCIAL MANAGEMENT -->
+          <div class="sidebar-label pt-2.5 pb-1 px-3 text-[10px] font-bold uppercase tracking-widest text-slate-500">Financial Management</div>
+          <button data-page="goals" title="Goal Optimization Engine" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="target" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Savings & Goals</span>
+          </button>
+          <button data-page="swap-system" title="Smart Swap & SIP (SYAP)" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="repeat" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label flex-1 truncate">Smart Swap & SIP</span>
+            <span class="sidebar-label text-[9px] px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-400 border border-teal-500/25">SYAP</span>
+          </button>
+          <button data-page="memory" title="Financial Memory" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="history" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Financial Memory</span>
+          </button>
+          <button data-page="transactions" title="Transaction History" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="arrow-left-right" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Transaction History</span>
+          </button>
+          <button data-page="bill-maker" title="Bill Maker & Scanner" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="scan-barcode" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Bill Maker & Scanner</span>
+          </button>
+
+          <!-- AI CENTER -->
+          <div class="sidebar-label pt-2.5 pb-1 px-3 text-[10px] font-bold uppercase tracking-widest text-slate-500">AI Center</div>
+          <button data-page="assistant" title="AI Financial Assistant" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">AI Financial Assistant</span>
+          </button>
+          <button data-page="scorecard" title="Financial Reports & Scorecard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="award" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Financial Reports</span>
+          </button>
+
+          <!-- SYSTEM -->
+          <div class="sidebar-label pt-2.5 pb-1 px-3 text-[10px] font-bold uppercase tracking-widest text-slate-500">System</div>
+          <button data-page="settings" title="Settings" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Settings</span>
+          </button>
+          <button data-page="profile" title="Profile" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="user" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Profile</span>
+          </button>
+          <button onclick="logoutDemoSession()" title="Logout" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left text-red-400 hover:bg-red-500/10">
+            <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Logout</span>
+          </button>
+        </nav>
+
+        <!-- Sidebar Profile Card + Profile Menu -->
+        <div class="p-3.5 border-t border-slate-800/80 bg-[#060B19]/60 relative">
+          <button id="profileMenuBtn" class="w-full flex items-center gap-3 text-left hover:bg-slate-800/40 p-1.5 rounded-xl transition">
+            <div id="sidebarAvatar" class="w-9 h-9 rounded-full bg-gradient-to-tr from-blue-600 via-cyan-500 to-teal-400 flex items-center justify-center font-bold text-sm text-white shrink-0">
+              AS
+            </div>
+            <div class="sidebar-label min-w-0 flex-1">
+              <p id="sidebarUserName" class="text-sm font-semibold text-white truncate">Aarav Sharma</p>
+              <p id="sidebarUserRole" class="text-xs text-slate-400 truncate">Product Designer • Bengaluru</p>
+            </div>
+            <i data-lucide="chevrons-up-down" class="sidebar-label w-4 h-4 text-slate-400 shrink-0"></i>
+          </button>
+
+          <div id="profileMenuPanel" class="hidden absolute bottom-16 left-3 right-3 card p-2 shadow-2xl border border-slate-700/80 space-y-1 z-50">
+            <button onclick="document.getElementById('profileMenuPanel').classList.add('hidden'); navigateTo('settings');" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-slate-200 hover:bg-slate-800/70">
+              <i data-lucide="user-cog" class="w-3.5 h-3.5 text-blue-400"></i>
+              <span>Profile & Settings</span>
+            </button>
+            <button onclick="document.getElementById('profileMenuPanel').classList.add('hidden'); startJuryDemoMode();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-slate-200 hover:bg-slate-800/70">
+              <i data-lucide="play-circle" class="w-3.5 h-3.5 text-teal-400"></i>
+              <span>Jury Demo Mode (9 Steps)</span>
+            </button>
+            <a href="/login" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-slate-200 hover:bg-slate-800/70">
+              <i data-lucide="key-round" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <span>Open Login Page</span>
+            </a>
+            <div class="border-t border-slate-800 my-1"></div>
+            <button onclick="document.getElementById('profileMenuPanel').classList.add('hidden'); logoutDemoSession();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-red-400 hover:bg-red-500/10">
+              <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <div class="flex-1 flex flex-col min-w-0">
+        <header class="sticky top-0 z-30 bg-[#060B19]/80 backdrop-blur-xl border-b border-slate-800/80 px-4 sm:px-6 lg:px-8 py-3 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-3">
+              <button id="openSidebarBtn" aria-label="Open navigation menu" class="lg:hidden p-2 rounded-xl bg-[#0F172A]/80 border border-slate-800 text-slate-300 hover:text-white">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+              </button>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h1 id="pageTitle" class="text-lg sm:text-xl font-bold text-white tracking-tight">Overview</h1>
+                  <span id="demoModeBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30 text-[10px] font-semibold">Demo Mode</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-slate-400">
+                  <span id="headerSubtitle">Welcome, Aarav</span>
+                  <span class="hidden sm:inline">•</span>
+                  <span id="currentDateDisplay" class="hidden sm:inline text-cyan-400 font-medium">10 Dec 2026</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <!-- Global Search (Ctrl+K) -->
+              <div class="relative hidden xl:block">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input id="globalSearchInput" type="search" placeholder="Search pages, tx, goals... (Ctrl+K)" class="w-56 pl-8 pr-3 py-1.5 rounded-xl bg-[#0F172A]/80 border border-slate-800 text-xs text-white focus:outline-none focus:border-blue-500" />
+                <div id="globalSearchResults" class="hidden absolute right-0 top-10 w-80 card p-2 shadow-2xl border border-slate-700/80 z-50 max-h-80 overflow-y-auto space-y-1"></div>
+              </div>
+
+              <select id="periodSelector" aria-label="Reporting period" class="bg-[#0F172A]/80 border border-slate-800 text-xs text-slate-200 rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-blue-500">
+                <option value="this_month">This Month</option>
+                <option value="last_3_months">Last 90 Days</option>
+                <option value="fy_2026">FY 2026–27</option>
+              </select>
+
+              <!-- EN / HI Language Toggle -->
+              <button id="langToggleBtn" onclick="toggleGlobalLanguage()" class="px-2.5 py-1.5 rounded-xl bg-[#0F172A]/80 border border-slate-800 text-xs font-semibold text-slate-300 hover:text-white hover:border-slate-700 transition" title="Toggle English / Hindi">
+                EN
+              </button>
+
+              <!-- Jury Demo Mode Launcher -->
+              <button id="juryDemoBtn" onclick="startJuryDemoMode()" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/25 text-xs font-semibold transition" title="9-Step Hackathon Jury Walkthrough">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                <span>Jury Demo</span>
+              </button>
+
+              <button id="themeToggleBtn" aria-label="Toggle Dark/Light Mode" class="p-2 rounded-xl bg-[#0F172A]/80 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition" title="Switch Dark / Light Mode">
+                <i data-lucide="sun" class="w-4 h-4"></i>
+              </button>
+
+              <button id="notifBtn" aria-label="Notifications" class="relative p-2 rounded-xl bg-[#0F172A]/80 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700" title="Crisis Radar Alerts">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+                <span id="notifDot" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-[10px] font-bold text-white flex items-center justify-center">3</span>
+              </button>
+
+              <button id="headerProfileBtn" onclick="document.getElementById('profileMenuBtn').click()" aria-label="Profile Menu" class="hidden sm:flex w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 to-teal-400 items-center justify-center text-xs font-bold text-white shrink-0" title="Account Menu">
+                <span id="headerAvatar">AS</span>
+              </button>
+
+              <button id="quickAddTxBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-blue-600/25 transition">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span class="hidden sm:inline">Add Transaction</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Hackathon Jury Demo Mode 9-Step Walkthrough Banner -->
+        <div id="juryDemoBanner" class="hidden bg-gradient-to-r from-blue-950/90 via-slate-900/95 to-teal-950/90 border-b border-cyan-500/30 px-4 sm:px-8 py-2.5 no-print">
+          <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-bold uppercase tracking-wider text-[10px]">Jury Mode</span>
+              <strong id="juryStepTitle" class="text-white">Step 1/9: Command Center Overview</strong>
+              <span id="juryStepDesc" class="hidden md:inline text-slate-300">— Live INR metrics, sparklines & 8 intelligence widgets.</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="prevJuryStep()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium">← Prev</button>
+              <button onclick="nextJuryStep()" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold">Next →</button>
+              <button onclick="resetAllDemoData()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-medium">Reset Demo</button>
+              <button onclick="stopJuryDemoMode()" class="px-2 py-1 rounded-lg text-slate-400 hover:text-white">Exit</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Early Warning Notifications Popover -->
+        <div id="notifPanel" class="hidden fixed right-4 sm:right-8 top-16 z-40 w-80 sm:w-96 card p-4 shadow-2xl border border-slate-700/80 no-print">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-semibold text-white">Crisis Radar & Anomaly Alerts</h3>
+            <div class="flex items-center gap-3">
+              <button onclick="document.getElementById('notifPanel').classList.add('hidden'); navigateTo('crisis-radar');" class="text-xs text-blue-400 hover:text-blue-300 font-medium">Open Radar</button>
+              <button id="closeNotifBtn" class="text-xs text-slate-400 hover:text-white">Close</button>
+            </div>
+          </div>
+          <div id="notifList" class="space-y-2.5 max-h-72 overflow-y-auto text-xs"></div>
+        </div>
+
+        <main id="mainContent" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto space-y-5 fade-in"></main>
+      </div>
+    </div>
+
+    <!-- Smooth Scroll-to-Top Floating Button -->
+    <button id="scrollTopBtn" aria-label="Scroll to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="hidden fixed bottom-6 right-6 z-40 p-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow-xl shadow-blue-600/30 transition no-print">
+      <i data-lucide="arrow-up" class="w-4 h-4"></i>
+    </button>
+  </div>
+
+  <!-- Add Transaction Modal (with Payment Mode) -->
+  <div id="quickAddModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="card max-w-lg w-full p-6 border border-slate-700">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-semibold text-white">Add Transaction</h3>
+        <button id="quickAddCloseBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="quickAddForm" class="space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Type</label>
+            <select id="qaType" class="w-full px-3 py-2 rounded-xl bg-[#0B1224] border border-slate-700 text-sm text-white">
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Category</label>
+            <select id="qaCat" class="w-full px-3 py-2 rounded-xl bg-[#0B1224] border border-slate-700 text-sm text-white">
+              <option value="Food">Food</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Transport">Transport</option>
+              <option value="Housing">Housing</option>
+              <option value="Education">Education</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Healthcare">Healthcare</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Other">Other</option>
+              <option value="Income">Income</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">Title / Description</label>
+          <input id="qaDesc" required placeholder="e.g., Swiggy Dinner or Freelance Bonus" class="w-full px-3 py-2 rounded-xl bg-[#0B1224] border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500" />
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Amount (₹)</label>
+            <input id="qaAmt" type="number" min="1" required placeholder="1500" class="w-full px-3 py-2 rounded-xl bg-[#0B1224] border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Payment Mode</label>
+            <select id="qaMode" class="w-full px-2.5 py-2 rounded-xl bg-[#0B1224] border border-slate-700 text-xs sm:text-sm text-white">
+              <option value="UPI">UPI</option>
+              <option value="Credit Card">Credit Card</option>
+              <option value="Debit Card">Debit Card</option>
+              <option value="NetBanking">NetBanking</option>
+              <option value="Cash">Cash</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Date</label>
+            <input id="qaDate" type="date" required value="2026-12-10" class="w-full px-2.5 py-2 rounded-xl bg-[#0B1224] border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-blue-500" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2.5 pt-3 border-t border-slate-800">
+          <button type="button" id="quickAddCancelBtn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold">Save Transaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="card max-w-md w-full p-6 border border-slate-700">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div class="flex-1">
+          <h3 id="confirmTitle" class="text-base font-semibold text-white">Confirm Action</h3>
+          <p id="confirmMessage" class="text-sm text-slate-400 mt-1">Are you sure you want to proceed?</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2.5 mt-6">
+        <button id="confirmCancelBtn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium">Cancel</button>
+        <button id="confirmOkBtn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-medium">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Modular Application Scripts (Cache-Busted v10) -->
+  <script src="js/data.js?v=10" defer></script>
+  <script src="js/api.js?v=10" defer></script>
+  <script src="js/engine.js?v=10" defer></script>
+  <script src="js/charts.js?v=10" defer></script>
+  <script src="js/auth.js?v=10" defer></script>
+  <script src="js/pages-overview.js?v=10" defer></script>
+  <script src="js/pages-planning.js?v=10" defer></script>
+  <script src="js/pages-signature.js?v=10" defer></script>
+  <script src="js/pages-ledger.js?v=10" defer></script>
+  <script src="js/pages-bill.js?v=10" defer></script>
+  <script src="js/pages-swap.js?v=10" defer></script>
+  <script src="js/app.js?v=10" defer></script>
+</body>
+</html>
