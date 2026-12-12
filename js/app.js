@@ -26,6 +26,10 @@ const PAGE_TITLES = {
   'transactions': 'Transaction History',
   'bill-maker': 'Bill Maker & Scanner',
   'swap-system': 'Smart Swap & SIP (SYAP)',
+  'tax-optimizer': 'Tax Optimizer (FY 2026–27)',
+  'wealth-timemachine': 'Wealth & FIRE Time Machine',
+  'subscription-killer': 'Subscription Killer',
+  'split-bill': 'Split-Bill & UPI Settle',
   'settings': 'Settings',
   'profile': 'User Profile'
 };
@@ -124,6 +128,8 @@ function openQuickAddModal() {
   const modal = document.getElementById('quickAddModal');
   document.getElementById('qaDesc').value = '';
   document.getElementById('qaAmt').value = '';
+  const smsEl = document.getElementById('qaSmsInput');
+  if (smsEl) smsEl.value = '';
   modal.classList.remove('hidden');
   modal.classList.add('flex');
   setTimeout(() => document.getElementById('qaDesc').focus(), 40);
@@ -288,6 +294,10 @@ function navigateTo(page, updateHash = true) {
     'transactions': renderTransactions,
     'bill-maker': renderBillMaker,
     'swap-system': renderSwapSystem,
+    'tax-optimizer': renderTaxOptimizer,
+    'wealth-timemachine': renderWealthTimeMachine,
+    'subscription-killer': renderSubscriptionKiller,
+    'split-bill': renderSplitBill,
     'settings': renderSettings,
     'profile': renderProfile
   };

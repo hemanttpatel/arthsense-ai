@@ -63,6 +63,33 @@ class DashboardAndAiTestCase(unittest.TestCase):
         self.assertEqual(hi.status_code, 200)
         self.assertTrue(len(hi.get_json()["text"]) > 10)
 
+    def test_04_futuristic_parsers_and_tax_optimizer(self):
+        sms = self.client.post("/api/analytics/parse-sms", headers=self.headers, json={
+            "smsText": "INR 840.00 debited from A/c XX4821 to VPA swiggy@axisbank via UPI"
+        })
+        self.assertEqual(sms.status_code, 200)
+        parsed = sms.get_json()["parsed"]
+        self.assertEqual(parsed["amount"], 840.0)
+        self.assertEqual(parsed["category"], "Food")
+        self.assertEqual(parsed["type"], "expense")
+
+        voice = self.client.post("/api/analytics/parse-voice", headers=self.headers, json={
+            "command": "Add 450 Zomato dinner via UPI"
+        })
+        self.assertEqual(voice.status_code, 200)
+        vdata = voice.get_json()
+        self.assertEqual(vdata["intent"], "add_tx")
+        self.assertEqual(vdata["transaction"]["amount"], 450.0)
+
+        tax = self.client.post("/api/analytics/tax-compare", headers=self.headers, json={
+            "annualIncome": 1500000,
+            "deductions": {"sec80c": 150000, "sec80d": 25000, "nps": 50000, "hra": 120000},
+        })
+        self.assertEqual(tax.status_code, 200)
+        tdata = tax.get_json()
+        self.assertIn(tdata["recommended"], ("New Regime", "Old Regime"))
+        self.assertGreaterEqual(tdata["taxSavings"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

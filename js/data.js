@@ -141,6 +141,11 @@ const DEFAULT_STATE = {
   ],
   swapHistory: [
     { id: 'sw1', from: 'Late-Night Food Delivery', to: 'Nifty 50 Index SIP', monthlyAmount: 2500, rate: 12, fiveYearValue: 206216, date: '2026-12-01' }
+  ],
+  taxProfile: { sec80c: 85000, sec80d: 25000, nps: 0, hra: 120000 },
+  timeMachine: { horizonYears: 15, stepUpPct: 10, carPurchase: true, homePurchase: true, sabbatical: false },
+  splitBills: [
+    { id: 'sb1', title: 'Coorg Weekend Trip', total: 9600, friends: ['Riya', 'Kabir', 'Meera'], perPerson: 2400, paidBy: 'You', settledCount: 1, upiId: 'aarav@okicici' }
   ]
 };
 
@@ -180,7 +185,10 @@ function loadState() {
       dismissedAnomalies: Array.isArray(parsed.dismissedAnomalies) ? parsed.dismissedAnomalies : base.dismissedAnomalies,
       pinnedRules: Array.isArray(parsed.pinnedRules) ? parsed.pinnedRules : base.pinnedRules,
       flightPlan: { ...base.flightPlan, ...(parsed.flightPlan || {}) },
-      decisionReplay: { ...base.decisionReplay, ...(parsed.decisionReplay || {}) }
+      decisionReplay: { ...base.decisionReplay, ...(parsed.decisionReplay || {}) },
+      taxProfile: { ...base.taxProfile, ...(parsed.taxProfile || {}) },
+      timeMachine: { ...base.timeMachine, ...(parsed.timeMachine || {}) },
+      splitBills: Array.isArray(parsed.splitBills) ? parsed.splitBills : base.splitBills
     };
   } catch (e) {
     return cloneDefaultState();

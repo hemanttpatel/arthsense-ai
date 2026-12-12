@@ -35,7 +35,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=10" />
+  <link rel="stylesheet" href="css/styles.css?v=11" />
 </head>
 <body class="bg-[#060B19] text-slate-100 antialiased selection:bg-blue-500/30">
 
@@ -85,6 +85,11 @@
             <i data-lucide="cpu" class="w-4 h-4 shrink-0"></i>
             <span class="sidebar-label truncate">Financial Digital Twin</span>
           </button>
+          <button data-page="wealth-timemachine" title="Wealth & FIRE Time Machine" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="clock-arrow-up" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label flex-1 truncate">Wealth Time Machine</span>
+            <span class="sidebar-label text-[9px] px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-400 border border-blue-500/25">FIRE</span>
+          </button>
           <button data-page="spending" title="Spending Intelligence" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
             <i data-lucide="pie-chart" class="w-4 h-4 shrink-0"></i>
             <span class="sidebar-label truncate">Spending Intelligence</span>
@@ -113,6 +118,11 @@
             <i data-lucide="sliders" class="w-4 h-4 shrink-0"></i>
             <span class="sidebar-label truncate">What-If Simulator</span>
           </button>
+          <button data-page="tax-optimizer" title="Tax Regime Optimizer (FY26-27)" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="landmark" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label flex-1 truncate">Tax Optimizer</span>
+            <span class="sidebar-label text-[9px] px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-400 border border-teal-500/25">FY27</span>
+          </button>
 
           <!-- FINANCIAL PROTECTION -->
           <div class="sidebar-label pt-2.5 pb-1 px-3 text-[10px] font-bold uppercase tracking-widest text-slate-500">Financial Protection</div>
@@ -128,6 +138,10 @@
           <button data-page="anomaly-watch" title="Fraud & Anomaly Watch" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
             <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
             <span class="sidebar-label truncate">Fraud & Anomaly Watch</span>
+          </button>
+          <button data-page="subscription-killer" title="Subscription Killer" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="scissors" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Subscription Killer</span>
           </button>
 
           <!-- FINANCIAL MANAGEMENT -->
@@ -152,6 +166,10 @@
           <button data-page="bill-maker" title="Bill Maker & Scanner" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
             <i data-lucide="scan-barcode" class="w-4 h-4 shrink-0"></i>
             <span class="sidebar-label truncate">Bill Maker & Scanner</span>
+          </button>
+          <button data-page="split-bill" title="Split-Bill & UPI Settle" class="nav-item w-full flex items-center gap-3 px-3.5 py-2 text-left">
+            <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Split-Bill & UPI</span>
           </button>
 
           <!-- AI CENTER -->
@@ -275,6 +293,11 @@
                 <span id="headerAvatar">AS</span>
               </button>
 
+              <button id="voiceCmdBtn" onclick="openVoiceCommandModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#0F172A]/80 border border-cyan-500/35 text-cyan-400 hover:bg-cyan-500/15 text-xs font-semibold transition" title="Voice Hinglish Money Command">
+                <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                <span class="hidden md:inline">Voice AI</span>
+              </button>
+
               <button id="quickAddTxBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-blue-600/25 transition">
                 <i data-lucide="plus" class="w-4 h-4"></i>
                 <span class="hidden sm:inline">Add Transaction</span>
@@ -332,6 +355,16 @@
         </button>
       </div>
       <form id="quickAddForm" class="space-y-3.5">
+        <div class="p-2.5 rounded-xl bg-[#060B19] border border-cyan-500/25 space-y-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-semibold text-cyan-400">Auto-Fill from UPI / Bank SMS</span>
+            <button type="button" onclick="applySmsSample(0, 'qaSmsInput')" class="text-slate-400 hover:text-cyan-300 underline">Try Sample SMS</button>
+          </div>
+          <div class="flex gap-2">
+            <input id="qaSmsInput" placeholder="Paste UPI / Bank alert SMS..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-[#0B1224] border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-500" />
+            <button type="button" onclick="parseQuickAddSms()" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold shrink-0">Parse</button>
+          </div>
+        </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="text-xs text-slate-400 block mb-1">Type</label>
@@ -388,6 +421,37 @@
     </div>
   </div>
 
+  <!-- Voice Hinglish AI Command Modal -->
+  <div id="voiceCmdModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="card max-w-md w-full p-6 border border-cyan-500/35 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center"><i data-lucide="mic" class="w-4 h-4"></i></span>
+          <div>
+            <h3 class="text-sm font-semibold text-white">Voice Money Command</h3>
+            <p id="voiceStatusText" class="text-[11px] text-slate-400">Speak in English/Hinglish or type below.</p>
+          </div>
+        </div>
+        <button onclick="closeVoiceCommandModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="flex justify-center">
+        <button type="button" onclick="startVoiceSpeechRecognition()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-semibold shadow-lg shadow-cyan-600/25 flex items-center gap-2">
+          <i data-lucide="audio-waveform" class="w-4 h-4"></i>
+          <span>Start Listening (Mic)</span>
+        </button>
+      </div>
+      <form onsubmit="event.preventDefault(); runVoiceCommand();" class="space-y-2.5">
+        <input id="voiceCmdInput" required placeholder='e.g. "Add 450 Zomato dinner" or "Open tax optimizer"' class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B1224] border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-500" />
+        <div class="flex flex-wrap gap-1.5 text-[11px]">
+          <button type="button" onclick="document.getElementById('voiceCmdInput').value='Add 450 Zomato dinner via UPI'" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white">+₹450 Zomato</button>
+          <button type="button" onclick="document.getElementById('voiceCmdInput').value='Received 15000 freelance bonus'" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white">+₹15k Bonus</button>
+          <button type="button" onclick="document.getElementById('voiceCmdInput').value='Open tax optimizer'" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white">Open Tax</button>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold">Execute Command</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Confirmation Modal -->
   <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
     <div class="card max-w-md w-full p-6 border border-slate-700">
@@ -409,18 +473,19 @@
 
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 max-w-sm w-full pointer-events-none"></div>
 
-  <!-- Modular Application Scripts (Cache-Busted v10) -->
-  <script src="js/data.js?v=10" defer></script>
-  <script src="js/api.js?v=10" defer></script>
-  <script src="js/engine.js?v=10" defer></script>
-  <script src="js/charts.js?v=10" defer></script>
-  <script src="js/auth.js?v=10" defer></script>
-  <script src="js/pages-overview.js?v=10" defer></script>
-  <script src="js/pages-planning.js?v=10" defer></script>
-  <script src="js/pages-signature.js?v=10" defer></script>
-  <script src="js/pages-ledger.js?v=10" defer></script>
-  <script src="js/pages-bill.js?v=10" defer></script>
-  <script src="js/pages-swap.js?v=10" defer></script>
-  <script src="js/app.js?v=10" defer></script>
+  <!-- Modular Application Scripts (Cache-Busted v11) -->
+  <script src="js/data.js?v=11" defer></script>
+  <script src="js/api.js?v=11" defer></script>
+  <script src="js/engine.js?v=11" defer></script>
+  <script src="js/charts.js?v=11" defer></script>
+  <script src="js/auth.js?v=11" defer></script>
+  <script src="js/pages-overview.js?v=11" defer></script>
+  <script src="js/pages-planning.js?v=11" defer></script>
+  <script src="js/pages-signature.js?v=11" defer></script>
+  <script src="js/pages-ledger.js?v=11" defer></script>
+  <script src="js/pages-bill.js?v=11" defer></script>
+  <script src="js/pages-swap.js?v=11" defer></script>
+  <script src="js/pages-future.js?v=11" defer></script>
+  <script src="js/app.js?v=11" defer></script>
 </body>
 </html>

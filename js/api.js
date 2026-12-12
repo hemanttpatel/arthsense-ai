@@ -95,6 +95,9 @@ window.ArthAPI = (() => {
     contributeGoal: (id, amount) => request(`/api/goals/${encodeURIComponent(id)}/contribute`, { method: 'POST', body: JSON.stringify({ amount }) }),
     deleteGoal: id => request(`/api/goals/${encodeURIComponent(id)}`, { method: 'DELETE' }),
     rebalanceGoals: () => request('/api/goals/rebalance', { method: 'POST' }),
-    askCopilot: (question, language) => request('/api/ai-chat', { method: 'POST', body: JSON.stringify({ question, language }) })
+    askCopilot: (question, language) => request('/api/ai-chat', { method: 'POST', body: JSON.stringify({ question, language }) }),
+    parseSms: smsText => request('/api/analytics/parse-sms', { method: 'POST', body: JSON.stringify({ smsText }) }),
+    parseVoice: command => request('/api/analytics/parse-voice', { method: 'POST', body: JSON.stringify({ command }) }),
+    compareTax: payload => request('/api/analytics/tax-compare', { method: 'POST', body: JSON.stringify(payload) })
   };
 })();

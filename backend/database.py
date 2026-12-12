@@ -162,6 +162,11 @@ DEMO_EXTENDED_STATE = {
     "dismissedAnomalies": [],
     "flightPlan": {"targetSavings": 600000, "targetDate": "2027-12-31", "plannedPurchase": 60000},
     "decisionReplay": {"preset": "laptop_75k", "title": "Buy ₹75,000 Laptop", "cost": 75000, "monthlyDelta": 0},
+    "taxProfile": {"sec80c": 85000, "sec80d": 25000, "nps": 0, "hra": 120000},
+    "timeMachine": {"horizonYears": 15, "stepUpPct": 10, "carPurchase": True, "homePurchase": True, "sabbatical": False},
+    "splitBills": [
+        {"id": "sb1", "title": "Coorg Weekend Trip", "total": 9600, "friends": ["Riya", "Kabir", "Meera"], "perPerson": 2400, "paidBy": "You", "settledCount": 1, "upiId": "aarav@okicici"}
+    ],
     "monthlyHistory": [
         {"month": "Jul 2026", "income": 115000, "expenses": 74200, "forecastSavings": 38000, "actualSavings": 40800, "food": 12200, "shopping": 6400, "housing": 28000, "transport": 4200, "entertainment": 4100, "utilities": 4200, "healthcare": 2100, "education": 3000, "other": 10000, "recommendation": "Shift ₹5,000 idle cash to liquid fund", "outcome": "Earned +₹1,420 extra"},
         {"month": "Aug 2026", "income": 122000, "expenses": 79500, "forecastSavings": 41000, "actualSavings": 42500, "food": 13800, "shopping": 8900, "housing": 28000, "transport": 4500, "entertainment": 4800, "utilities": 4300, "healthcare": 1800, "education": 3400, "other": 10000, "recommendation": "Cap weekend delivery at ₹3,500", "outcome": "Overspent by ₹1,100"},

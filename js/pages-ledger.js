@@ -280,6 +280,21 @@ function renderTransactions() {
       </div>
     </form>
 
+    <div class="card p-4 space-y-3 border-cyan-500/20">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-sm font-semibold text-white flex items-center gap-2"><i data-lucide="message-square-text" class="w-4 h-4 text-cyan-400"></i> Instant Bank / UPI SMS Smart Parser</h3>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="applySmsSample(0, 'ledgerSmsInput')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-cyan-300">Sample HDFC UPI</button>
+          <button type="button" onclick="applySmsSample(1, 'ledgerSmsInput')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-amber-300">Sample SBI Card</button>
+          <button type="button" onclick="applySmsSample(2, 'ledgerSmsInput')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-teal-300">Sample IMPS Credit</button>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="ledgerSmsInput" placeholder="Paste any Indian bank/UPI SMS alert (e.g., INR 840 debited to swiggy@axisbank via UPI)..." class="flex-1 px-3 py-2 rounded-xl bg-[#0B1220] border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-500" />
+        <button type="button" onclick="parseAndLogLedgerSms()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold shrink-0">Parse &amp; Log</button>
+      </div>
+    </div>
+
     <div class="card p-4 space-y-3">
       <div id="csvDropZone" class="border-2 border-dashed border-slate-700 hover:border-blue-500/60 rounded-xl p-4 text-center cursor-pointer bg-[#0B1220]/50 transition">
         <p class="text-xs sm:text-sm font-medium text-white flex items-center justify-center gap-2">

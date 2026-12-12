@@ -1,10 +1,15 @@
-"""Analytics APIs: Spending, Behaviour DNA, Anomaly Watch & Financial Scorecard."""
-from flask import Blueprint, jsonify, session
+"""Analytics APIs: Spending, Behaviour DNA, Anomaly Watch, Financial Scorecard & Futuristic Parsers."""
+from flask import Blueprint, jsonify, request, session
 from backend.database import get_db
 from backend.models import load_user_workspace
 from backend.services.financial_engine import compute_core_metrics
+from backend.services.future_service import (
+    compute_indian_tax_comparison,
+    parse_indian_bank_sms,
+    parse_voice_command,
+)
 from backend.services.risk_service import detect_anomalies
-from backend.utils.security import login_required
+from backend.utils.security import csrf_protected, login_required
 
 analytics_bp = Blueprint("analytics", __name__, url_prefix="/api/analytics")
 
@@ -50,3 +55,36 @@ def scorecard():
         "topCategory": top_cat[0] if top_cat else ["Housing", 28000],
         "runwayMonths": m["runwayMonths"],
     })
+
+
+@analytics_bp.post("/parse-sms")
+@login_required
+@csrf_protected
+def parse_sms():
+    data = request.get_json(silent=True) or {}
+    parsed = parse_indian_bank_sms(str(data.get("smsText") or ""))
+    if parsed.get("error"):
+        return jsonify(parsed), 400
+    return jsonify({"parsed": parsed})
+
+
+@analytics_bp.post("/parse-voice")
+@login_required
+@csrf_protected
+def parse_voice():
+    data = request.get_json(silent=True) or {}
+    res = parse_voice_command(str(data.get("command") or ""))
+    return jsonify(res)
+
+
+@analytics_bp.post("/tax-compare")
+@login_required
+@csrf_protected
+def tax_compare():
+    ws = load_user_workspace(get_db(), session["user_id"])
+    data = request.get_json(silent=True) or {}
+    annual_income = data.get("annualIncome")
+    if annual_income is None:
+        annual_income = float(ws["profile"].get("monthlyIncome", 125000)) * 12.0
+    result = compute_indian_tax_comparison(annual_income, data.get("deductions") or {})
+    return jsonify(result)
